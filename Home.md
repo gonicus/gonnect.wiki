@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="media/logo.png" width="410" height="509" alt="GOnnect">
+  <img src="media/logo.svg" width="410" height="509" alt="GOnnect">
 </p>
 
 ---
