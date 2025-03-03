@@ -194,7 +194,7 @@ The appearing window will provide some basic settings for the end user, but not 
 ### Generic settings
 
 * The first option can inverse the **order of the accept and reject buttons** in the notification of an incoming call. Since the order is not standardized, expections are different among users.
-* _GOnnect_ has generic support for USB headsets. If it detects a supported device, use the checkbox **enable USB headset driver** to activate it.
+* _GOnnect_ has generic support for USB headsets. If it detects a supported device, use the checkbox **enable USB headset driver** to activate it. After changing this option a restart _GOnnect_ is required.
 * If a USB headset is detected and used, the next option can **show the dial window on USB headset pick up**.
 * The **colorscheme** can be toggled between dark and light mode. Setting the option to "system default" will try to derive the desktop setting (tested with GNOME and KDE).
 * Although they are refreshed periodically, the button to **reload LDAP contacts** may be used to do so manually.
