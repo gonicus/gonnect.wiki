@@ -78,10 +78,10 @@ enableUpnp=false
 # default: ""
 upnpIfName=
 
-# Maximum calls to support (default: 4). The value specified here must be smaller than the compile time maximum settings PJSUA_MAX_CALLS, which by default is 32.
+# Maximum calls to support. The value specified here must be smaller than the compile time maximum settings PJSUA_MAX_CALLS, which by default is 32.
 # To increase this limit, the library must be recompiled with new PJSUA_MAX_CALLS value.
-# default: 10
-maxCalls=10
+# default: 4
+maxCalls=4
 
 # Support for adding and parsing NAT type in the SDP to assist troubleshooting. The valid values are:
 # 0: no information will be added in SDP, and parsing is disabled.
@@ -336,6 +336,11 @@ transport=tls
 # default: "auto"
 network=auto
 
+## When a call to another SIP client is established, _GOnnect_ automatically tries to negotiate capabilities per instant messaging with its counterpart, like the possibility
+## to upgrade the call to a Jitsi Meet session. However, some pbx setups disallow SIP messaging and on complex setups, it might be impossible for _GOnnect_ to check reliably
+## whether it is allowed or not. This flag can be used to disable the capability negotiation completely.
+## default: true
+#negotiateCapabilities=true
 
 [auth0]
 # The authentication scheme (e.g. “digest”).
@@ -450,6 +455,26 @@ base="dc=example,dc=org"
 # The LDAP filter for the search
 filter="(&(objectClass=inetOrgPerson)(!(loginShell=/bin/false)))"
 
+## The method used for LDAP bind
+## The possible values are:
+## "none": Do not use any LDAP bind. This is useful if the authentication is handled by the os config.
+## "simple": LDAP simple bind. In this case a dn must be set. The password will be requested via a GUI dialog and stored encrypted.
+## "gssapi": LDAP SASL bind per GSSAPI. Which other options (see below) must be set depends on the server configuration.
+##
+## default: "none"
+## (optional)
+#bindMethod="none"
+
+## Whether to use SSL/TLS for the LDAP bind
+## (optional, default: false)
+# useSSL=false
+
+## The dn used for LDAP simple bind
+## This is the dn used for LDAP bind when the property "bindMethod" is set to "simple". It is ignored when "bindMethod" is "none" or not set. 
+## When using with a SASL bind mechanism, the bindDn will be used, but the LDAP server will most likely ignore it.
+## (required | ignored)
+#bindDn="cn=manager, o=university of michigan, c=us"
+
 # A phone number prefix which is stripped from each phone number read from the LDAP source.
 # This is useful to strip a company's own number and just take the "internal number".
 # Example: Given baseNumber="+492933911", the number "+492933911678" will appear as "678" in the address book.
@@ -463,6 +488,21 @@ baseNumber="+492933911"
 # Multiple values must be comma-seperated, e.g. "telephoneNumber,mobile"
 # (optional)
 sipStatusSubscriptableAttributes="telephoneNumber"
+
+## Realm as it might be required for SASL LDAP bind
+## default: ""
+## (optional)
+#realm="myldap.org"
+
+## Authcid as it might be required for SASL LDAP bind
+## default: ""
+## (optional)
+#authcid="foo@myldap.org"
+
+## Authzid as it might be required for SASL LDAP bind
+## default: ""
+## (optional)
+#authzid="bar@myldap.org"
 
 ## A CardDAV block defines a CardDAV source for the address book.
 ## The password for the authentication will be requested in a UI dialog on next start of the app. It will then be saved encrypted for further usage in
@@ -488,6 +528,21 @@ sipStatusSubscriptableAttributes="telephoneNumber"
 # port=443
 
 ## Whether to use SSL (https) or not (http).
-## (optional, default: true)
-# useSSL=true
+## (optional, default: false)
+# useSSL=false
+
+## Path to a CA certificate to use when useSSL is enabled.
+## (optional)
+# caFile=/home/user123/.cert/my_ca.crt
+
+# # Whether a button to upgrade to a Jitsi Meet session should be displayed, if the counterpart is also a GOnnect client.
+# [jitsi]
+# # The base URL to initiate Jitsi Meet session on
+# url=https://meet.example.com
+
+# # The name to display in the Jitsi Meet session
+# displayName=""
+
+# # Whether to show the Jitsi pre-join screen
+# preconfig=false
 ```
