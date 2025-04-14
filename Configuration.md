@@ -204,6 +204,21 @@ srtpSecureSignaling=0
 # default: false
 lockCodecEnabled=false
 
+## UDP port number for RTP media to bind locally.
+## default: 4000
+#rtpPort=4000
+ 
+## Specify the RTP port range for socket binding, relative to the start port number specified in rptPort.
+## Note that this setting is only applicable to media transport when the start port number is non zero.
+## Available ports are in the range of [rtpPort, rtpPort + rtpPortRange].
+## default: 0
+#rtpPortRange=0
+ 
+## Specify whether to randomly pick the starting port number from  the range of [ port, port + port_range]. This setting is
+## used only if both rtpPort and rtpPortRange are non-zero.
+## default: false
+#randomizeRtpPort=false
+
 # UDP port number to bind locally. This setting MUST be specified even when default port is desired.
 # If the value is zero, the transport will be bound to any available port, and application can query the port by querying the transport info.
 # default: 5061
@@ -211,7 +226,6 @@ port=5061
 
 # Specify the port range for socket binding, relative to the start port number specified in port.
 # Note that this setting is only applicable to media transport when the start port number is non zero.
-# Media transport is configurable via account setting, i.e: pjsua_acc_config.rtp_cfg, please check the media transport config docs for more info.
 # Available ports are in the range of [port, port + port_range].
 # default: 0
 portRange=0
