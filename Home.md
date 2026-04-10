@@ -4,4 +4,4 @@
 
 ---
 
-The docs have been moved to [https://docs.gonicus.de](https://docs.gonicus.de/gonnect/v2.x/overview/overview.html).
+The docs have been moved to [https://docs.gonicus.de/gonnect](https://docs.gonicus.de/gonnect/).
